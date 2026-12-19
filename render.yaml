@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: assignment
+    runtime: node
+    plan: free
+    # --include=dev: Tailwind and TypeScript are devDependencies the build needs
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.21.0
